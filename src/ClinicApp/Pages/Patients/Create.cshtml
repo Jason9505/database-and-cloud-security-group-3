@@ -1,0 +1,28 @@
+@page
+@model ClinicApp.Pages.Patients.CreateModel
+@{ ViewData["Title"] = "Register patient"; }
+<h1 class="h4 mb-3">Register new patient</h1>
+<div class="card p-4">
+    <form method="post">
+        <div asp-validation-summary="ModelOnly"></div>
+        <div class="row g-3">
+            <div class="col-md-6"><label asp-for="Input.FullName" class="form-label"></label><input asp-for="Input.FullName" class="form-control" /><span asp-validation-for="Input.FullName"></span></div>
+            <div class="col-md-3"><label asp-for="Input.Gender" class="form-label"></label>
+                <select asp-for="Input.Gender" class="form-select"><option value="">--</option><option value="M">Male</option><option value="F">Female</option></select>
+                <span asp-validation-for="Input.Gender"></span></div>
+            <div class="col-md-3"><label asp-for="Input.DateOfBirth" class="form-label"></label><input asp-for="Input.DateOfBirth" class="form-control" /><span asp-validation-for="Input.DateOfBirth"></span></div>
+            <div class="col-md-4"><label asp-for="Input.ICNumber" class="form-label"></label><input asp-for="Input.ICNumber" class="form-control sensitive" placeholder="900101-14-1234" /><span asp-validation-for="Input.ICNumber"></span></div>
+            <div class="col-md-4"><label asp-for="Input.Phone" class="form-label"></label><input asp-for="Input.Phone" class="form-control sensitive" placeholder="012-3456789" /><span asp-validation-for="Input.Phone"></span></div>
+            <div class="col-md-4"><label asp-for="Input.BloodType" class="form-label"></label>
+                <select asp-for="Input.BloodType" class="form-select"><option value="">Unknown</option>
+                    @foreach (var b in new[] { "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-" }) { <option value="@b">@b</option> }
+                </select><span asp-validation-for="Input.BloodType"></span></div>
+            <div class="col-md-8"><label asp-for="Input.Address" class="form-label"></label><input asp-for="Input.Address" class="form-control sensitive" /><span asp-validation-for="Input.Address"></span></div>
+            <div class="col-md-4"><label asp-for="Input.Allergies" class="form-label"></label><input asp-for="Input.Allergies" class="form-control" /><span asp-validation-for="Input.Allergies"></span></div>
+        </div>
+        <p class="small text-muted mt-3 mb-3">Fields highlighted in yellow are personal data and are encrypted in the database (AES-256).</p>
+        <button class="btn btn-primary">Save patient</button>
+        <a asp-page="Index" class="btn btn-link">Cancel</a>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

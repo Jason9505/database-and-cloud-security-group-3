@@ -1,0 +1,19 @@
+@page
+@model ClinicApp.Pages.Admin.AuditModel
+@{ ViewData["Title"] = "Audit log"; }
+<h1 class="h4 mb-3">Application audit log <small class="text-muted">(latest 200)</small></h1>
+<div class="card">
+    <table class="table table-sm mb-0 small">
+        <thead><tr><th>#</th><th>Time</th><th>User</th><th>Action</th><th>Entity</th><th>Details</th><th>IP</th><th>DB login</th></tr></thead>
+        <tbody>
+        @foreach (var a in Model.Entries)
+        {
+            var cls = a.Action.Contains("FAILED") || a.Action.Contains("DENIED") || a.Action.Contains("BLOCKED") ? "table-danger" : a.Action.Contains("DELETE") ? "table-warning" : "";
+            <tr class="@cls">
+                <td>@a.AuditId</td><td class="text-nowrap">@a.EventTimeUtc.ToLocalTime().ToString("dd MMM HH:mm:ss")</td>
+                <td>@a.Username</td><td><code>@a.Action</code></td><td>@a.EntityId</td><td>@a.Details</td><td>@a.IpAddress</td><td>@a.DbLogin</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

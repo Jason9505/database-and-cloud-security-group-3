@@ -1,0 +1,13 @@
+bin/
+obj/
+logs/
+*.user
+.vs/
+publish/
+appsettings.*.local.json
+*.pfx
+*.pvk
+*.cer
+*.key
+*.bak
+*.trn

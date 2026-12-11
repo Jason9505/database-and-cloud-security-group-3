@@ -1,0 +1,47 @@
+@page "{id:int}"
+@model ClinicApp.Pages.Patients.DetailsModel
+@{ ViewData["Title"] = Model.Patient.FullName; var p = Model.Patient; }
+<div class="d-flex align-items-center mb-3">
+    <h1 class="h4 mb-0 me-auto">@p.FullName <small class="text-muted">#@p.PatientId</small></h1>
+    <a asp-page="Index" class="btn btn-sm btn-outline-secondary">Back to list</a>
+</div>
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h2 class="h6 text-uppercase text-muted">Personal details</h2>
+            <dl class="row mb-0">
+                <dt class="col-5">Gender</dt><dd class="col-7">@(p.Gender == "M" ? "Male" : "Female")</dd>
+                <dt class="col-5">Date of birth</dt><dd class="col-7">@p.DateOfBirth.ToString("dd MMM yyyy")</dd>
+                <dt class="col-5">IC number</dt><dd class="col-7 @(Model.IsClinical ? "" : "masked")">@p.ICNumber</dd>
+                <dt class="col-5">Phone</dt><dd class="col-7">@p.Phone</dd>
+                <dt class="col-5">Address</dt><dd class="col-7">@p.Address</dd>
+                <dt class="col-5">Blood type</dt><dd class="col-7">@p.BloodType</dd>
+                <dt class="col-5">Allergies</dt><dd class="col-7">@(p.Allergies ?? "None recorded")</dd>
+                <dt class="col-5">Registered</dt><dd class="col-7">@p.CreatedAtUtc.ToLocalTime().ToString("dd MMM yyyy HH:mm") by @p.CreatedBy</dd>
+            </dl>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h2 class="h6 text-uppercase text-muted">Clinical notes</h2>
+            @if (Model.IsClinical)
+            {
+                <form method="post">
+                    <textarea asp-for="Notes" class="form-control mb-2" rows="6" maxlength="2000"></textarea>
+                    <span asp-validation-for="Notes"></span>
+                    <div class="d-flex align-items-center">
+                        <button class="btn btn-sm btn-primary me-auto">Save notes</button>
+                        @if (p.UpdatedBy is not null)
+                        {
+                            <span class="small text-muted">Last updated by @p.UpdatedBy, @p.UpdatedAtUtc?.ToLocalTime().ToString("dd MMM yyyy HH:mm")</span>
+                        }
+                    </div>
+                </form>
+            }
+            else
+            {
+                <div class="alert alert-secondary mb-0">&#128274; Restricted. Clinical notes are visible to doctors only.</div>
+            }
+        </div>
+    </div>
+</div>

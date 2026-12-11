@@ -1,0 +1,45 @@
+@page
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model ClinicApp.Pages.Admin.UsersModel
+@{ ViewData["Title"] = "Users"; }
+<h1 class="h4 mb-3">Staff accounts</h1>
+<div class="card mb-4">
+    <table class="table mb-0 align-middle">
+        <thead><tr><th>Username</th><th>Name</th><th>Role</th><th>Status</th><th>Failed logins</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var u in Model.Users)
+        {
+            var locked = u.LockoutEndUtc > DateTime.UtcNow;
+            <tr>
+                <td>@u.Username</td><td>@u.FullName</td><td><span class="badge text-bg-light">@u.Role</span></td>
+                <td>@if (!u.IsActive) { <span class="badge text-bg-secondary">Disabled</span> } else if (locked) { <span class="badge text-bg-warning">Locked</span> } else { <span class="badge text-bg-success">Active</span> }</td>
+                <td>@u.FailedLoginCount</td>
+                <td class="text-end">
+                    @if (u.Username != User.Identity!.Name)
+                    {
+                        <form method="post" asp-page-handler="Toggle" class="d-inline">
+                            <input type="hidden" name="userId" value="@u.UserId" />
+                            <input type="hidden" name="active" value="@((!u.IsActive || locked).ToString())" />
+                            <button class="btn btn-sm btn-outline-secondary">@(u.IsActive && !locked ? "Disable" : locked ? "Unlock" : "Enable")</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+<div class="card p-4 col-md-8">
+    <h2 class="h5">Add staff account</h2>
+    <form method="post" asp-page-handler="Create">
+        <div asp-validation-summary="All"></div>
+        <div class="row g-3">
+            <div class="col-md-4"><label asp-for="NewUser.Username" class="form-label"></label><input asp-for="NewUser.Username" class="form-control" /></div>
+            <div class="col-md-8"><label asp-for="NewUser.FullName" class="form-label"></label><input asp-for="NewUser.FullName" class="form-control" /></div>
+            <div class="col-md-4"><label asp-for="NewUser.Role" class="form-label"></label>
+                <select asp-for="NewUser.Role" class="form-select" asp-items="@(new SelectList(Roles.All))"></select></div>
+            <div class="col-md-8"><label asp-for="NewUser.Password" class="form-label">Initial password</label><input asp-for="NewUser.Password" class="form-control" /></div>
+        </div>
+        <button class="btn btn-primary mt-3">Create account</button>
+    </form>
+</div>

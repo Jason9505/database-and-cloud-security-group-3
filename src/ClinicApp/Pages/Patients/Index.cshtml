@@ -1,0 +1,47 @@
+@page
+@model ClinicApp.Pages.Patients.IndexModel
+@{ ViewData["Title"] = "Patients"; }
+<div class="d-flex align-items-center mb-3">
+    <h1 class="h4 mb-0 me-auto">Patient records</h1>
+    <form method="get" class="d-flex me-2">
+        <input name="search" value="@Model.Search" class="form-control form-control-sm me-2" placeholder="Search by name" maxlength="100" />
+        <button class="btn btn-sm btn-outline-secondary">Search</button>
+    </form>
+    @if (User.IsInRole(Roles.Admin) || User.IsInRole(Roles.Receptionist))
+    {
+        <a asp-page="Create" class="btn btn-sm btn-primary">+ Register patient</a>
+    }
+</div>
+<div class="card">
+    <table class="table table-hover mb-0 align-middle">
+        <thead>
+            <tr><th>ID</th><th>Full name</th><th>Gender</th><th>Date of birth</th><th>IC number</th><th>Blood</th><th>Registered</th><th></th></tr>
+        </thead>
+        <tbody>
+        @foreach (var p in Model.Patients)
+        {
+            <tr>
+                <td>@p.PatientId</td>
+                <td>@p.FullName</td>
+                <td>@(p.Gender == "M" ? "Male" : "Female")</td>
+                <td>@p.DateOfBirth.ToString("dd MMM yyyy")</td>
+                <td class="masked">@p.ICMasked</td>
+                <td>@p.BloodType</td>
+                <td>@p.CreatedAtUtc.ToLocalTime().ToString("dd MMM yyyy HH:mm")</td>
+                <td class="text-end text-nowrap">
+                    <a asp-page="Details" asp-route-id="@p.PatientId" class="btn btn-sm btn-outline-primary">View</a>
+                    @if (User.IsInRole(Roles.Admin))
+                    {
+                        <a asp-page="Delete" asp-route-id="@p.PatientId" class="btn btn-sm btn-outline-danger">Delete</a>
+                    }
+                </td>
+            </tr>
+        }
+        @if (Model.Patients.Count == 0)
+        {
+            <tr><td colspan="8" class="text-center text-muted py-4">No patients found.</td></tr>
+        }
+        </tbody>
+    </table>
+</div>
+<p class="small text-muted mt-2">@Model.Patients.Count record(s). IC numbers are masked in lists; personal data is stored encrypted.</p>

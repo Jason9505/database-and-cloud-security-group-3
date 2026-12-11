@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MediCare Clinic Records</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <nav class="navbar navbar-expand navbar-dark app-nav mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-semibold" asp-page="/Patients/Index">&#10010; MediCare Clinic</a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" asp-page="/Patients/Index">Patients</a></li>
+                    @if (User.IsInRole(Roles.Admin) || User.IsInRole(Roles.Receptionist))
+                    {
+                        <li class="nav-item"><a class="nav-link" asp-page="/Patients/Create">Register patient</a></li>
+                    }
+                    @if (User.IsInRole(Roles.Admin))
+                    {
+                        <li class="nav-item"><a class="nav-link" asp-page="/Admin/Users">Users</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/Admin/Audit">Audit log</a></li>
+                    }
+                </ul>
+                <span class="navbar-text me-3 small">
+                    @User.Identity!.Name <span class="badge role-badge">@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value</span>
+                </span>
+                <a class="btn btn-sm btn-outline-light me-2" asp-page="/Account/ChangePassword">Change password</a>
+                <form method="post" asp-page="/Account/Logout" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-light">Log out</button>
+                </form>
+            }
+        </div>
+    </nav>
+    <main class="container pb-5">
+        @if (TempData["Message"] is string msg)
+        {
+            <div class="alert alert-success">@msg</div>
+        }
+        @RenderBody()
+    </main>
+    <footer class="container small text-muted pb-3">
+        CCS6344 Assignment 1 &middot; Confidential patient data &middot; Access is logged
+    </footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

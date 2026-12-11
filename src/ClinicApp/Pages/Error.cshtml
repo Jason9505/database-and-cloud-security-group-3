@@ -1,0 +1,9 @@
+@page
+@model ErrorModel
+@{ ViewData["Title"] = "Error"; }
+<h1 class="h4 text-danger">Something went wrong</h1>
+<p>An error occurred while processing your request. The incident has been logged.</p>
+@if (!string.IsNullOrEmpty(Model.RequestId))
+{
+    <p class="small text-muted">Reference: <code>@Model.RequestId</code></p>
+}
