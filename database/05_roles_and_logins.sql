@@ -18,8 +18,8 @@
    on specific stored procedures. DENY is used explicitly on tables.
 
    CHANGE ALL PASSWORDS before running. Put the same passwords into the
-   app's connection strings using environment variables / user-secrets
-   (see README) - never into appsettings.json or GitHub.
+   app's .env file (see README). Never put them in the source code or
+   on GitHub.
    Requires SQL Server "Mixed Mode" authentication.
    ===================================================================== */
 USE master;
