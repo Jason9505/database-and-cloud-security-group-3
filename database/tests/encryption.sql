@@ -1,0 +1,3 @@
+SELECT CAST(DB_NAME(database_id) AS varchar(12)) AS DB,encryption_state AS TDE_state,CAST(key_algorithm AS varchar(10)) AS Cipher,key_length AS Bits FROM sys.dm_database_encryption_keys WHERE database_id=DB_ID();
+SELECT PatientId,ICLast4,DATALENGTH(ICNumberEnc) AS IC_bytes,DATALENGTH(PhoneEnc) AS Phone_bytes,DATALENGTH(AddressEnc) AS Address_bytes FROM dbo.Patients WHERE FullName IN ('Clinic QA Cedar Alpha','Clinic QA Cedar Bravo');
+SELECT CAST(name AS varchar(17)) AS Audit,CAST(status_desc AS varchar(10)) AS Status FROM sys.dm_server_audit_status WHERE name='ClinicAudit';

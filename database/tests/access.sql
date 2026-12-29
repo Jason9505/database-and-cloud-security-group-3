@@ -1,0 +1,11 @@
+DECLARE @p TABLE (DbUser varchar(20),DirectRead int,Clinical int, Register int,[Delete] int);
+EXECUTE AS USER = 'clinic_admin';
+INSERT @p SELECT USER_NAME() AS DbUser, HAS_PERMS_BY_NAME('dbo.Patients','OBJECT','SELECT') AS DirectRead,HAS_PERMS_BY_NAME('dbo.usp_Patient_GetClinical','OBJECT','EXECUTE') AS Clinical,HAS_PERMS_BY_NAME('dbo.usp_Patient_Create','OBJECT','EXECUTE') AS Register,HAS_PERMS_BY_NAME('dbo.usp_Patient_Delete','OBJECT','EXECUTE') AS [Delete];
+REVERT;
+EXECUTE AS USER = 'clinic_doctor';
+INSERT @p SELECT USER_NAME() AS DbUser, HAS_PERMS_BY_NAME('dbo.Patients','OBJECT','SELECT') AS DirectRead,HAS_PERMS_BY_NAME('dbo.usp_Patient_GetClinical','OBJECT','EXECUTE') AS Clinical,HAS_PERMS_BY_NAME('dbo.usp_Patient_Create','OBJECT','EXECUTE') AS Register,HAS_PERMS_BY_NAME('dbo.usp_Patient_Delete','OBJECT','EXECUTE') AS [Delete];
+REVERT;
+EXECUTE AS USER = 'clinic_receptionist';
+INSERT @p SELECT USER_NAME() AS DbUser, HAS_PERMS_BY_NAME('dbo.Patients','OBJECT','SELECT') AS DirectRead,HAS_PERMS_BY_NAME('dbo.usp_Patient_GetClinical','OBJECT','EXECUTE') AS Clinical,HAS_PERMS_BY_NAME('dbo.usp_Patient_Create','OBJECT','EXECUTE') AS Register,HAS_PERMS_BY_NAME('dbo.usp_Patient_Delete','OBJECT','EXECUTE') AS [Delete];
+REVERT;
+SELECT * FROM @p;

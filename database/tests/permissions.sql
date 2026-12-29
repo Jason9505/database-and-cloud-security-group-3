@@ -1,0 +1,10 @@
+SELECT COUNT_BIG(*) AS backup_history_rows FROM msdb.dbo.backupset WHERE database_name=DB_NAME();
+EXECUTE AS USER = 'clinic_admin';
+SELECT USER_NAME() AS DbUser, HAS_PERMS_BY_NAME('dbo.Patients','OBJECT','SELECT') AS DirectRead,HAS_PERMS_BY_NAME('dbo.usp_Patient_GetClinical','OBJECT','EXECUTE') AS Clinical,HAS_PERMS_BY_NAME('dbo.usp_Patient_Create','OBJECT','EXECUTE') AS Register,HAS_PERMS_BY_NAME('dbo.usp_Patient_Delete','OBJECT','EXECUTE') AS [Delete];
+REVERT;
+EXECUTE AS USER = 'clinic_doctor';
+SELECT USER_NAME() AS DbUser, HAS_PERMS_BY_NAME('dbo.Patients','OBJECT','SELECT') AS DirectRead,HAS_PERMS_BY_NAME('dbo.usp_Patient_GetClinical','OBJECT','EXECUTE') AS Clinical,HAS_PERMS_BY_NAME('dbo.usp_Patient_Create','OBJECT','EXECUTE') AS Register,HAS_PERMS_BY_NAME('dbo.usp_Patient_Delete','OBJECT','EXECUTE') AS [Delete];
+REVERT;
+EXECUTE AS USER = 'clinic_receptionist';
+SELECT USER_NAME() AS DbUser, HAS_PERMS_BY_NAME('dbo.Patients','OBJECT','SELECT') AS DirectRead,HAS_PERMS_BY_NAME('dbo.usp_Patient_GetClinical','OBJECT','EXECUTE') AS Clinical,HAS_PERMS_BY_NAME('dbo.usp_Patient_Create','OBJECT','EXECUTE') AS Register,HAS_PERMS_BY_NAME('dbo.usp_Patient_Delete','OBJECT','EXECUTE') AS [Delete];
+REVERT;

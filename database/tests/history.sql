@@ -1,0 +1,3 @@
+SELECT TOP 1 CAST(database_name AS varchar(12)) AS DB,is_copy_only AS CopyOnly,has_backup_checksums AS Checksums,CAST(key_algorithm AS varchar(10)) AS Cipher,CAST(compressed_backup_size AS int) AS Bytes FROM msdb.dbo.backupset WHERE database_name='ClinicDB' ORDER BY backup_set_id DESC;
+SELECT TOP 1 CAST(destination_database_name AS varchar(26)) AS RestoredDatabase, CONVERT(varchar(19),restore_date,120) AS RestoreTime FROM msdb.dbo.restorehistory WHERE destination_database_name='ClinicDB_Cedar_20261224' ORDER BY restore_date DESC;
+SELECT CAST(name AS varchar(25)) AS DB,CAST(state_desc AS varchar(8)) AS State,CAST(user_access_desc AS varchar(16)) AS AccessMode,is_encrypted AS Encrypted FROM sys.databases WHERE name LIKE 'ClinicDB%';
