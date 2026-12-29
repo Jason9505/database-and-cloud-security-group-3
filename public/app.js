@@ -16,9 +16,8 @@ function link(label, path, cls) {
   return a;
 }
 function notify(message, error = false) {
-  status.textContent = message;
+  status.textContent = error ? 'Error: ' + message : message;
   status.hidden = !message;
-  status.className = error ? 'error' : '';
   if (message) window.scrollTo(0, 0);
 }
 function failure(err) {
@@ -69,7 +68,7 @@ function title(parent, heading, extra) {
   parent.append(bar);
 }
 function table(parent, labels, rows, empty = 'No results found.') {
-  const panel = el('div', null, 'grid');
+  const box = el('div', null, 'table');
   const t = el('table');
   const tr = t.createTHead().insertRow();
   for (const label of labels) tr.append(el('th', label));
@@ -78,9 +77,9 @@ function table(parent, labels, rows, empty = 'No results found.') {
     const row = body.insertRow();
     for (const v of values) row.insertCell().append(v || '—');
   }
-  panel.append(t);
-  if (!rows.length) panel.append(el('p', empty, 'empty'));
-  parent.append(panel);
+  box.append(t);
+  parent.append(box);
+  if (!rows.length) parent.append(el('p', empty));
 }
 const date = value => value ? new Date(value).toLocaleDateString('en-GB', {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
@@ -143,7 +142,7 @@ async function detail(parent, id) {
   const p = await api('patients/' + id);
   parent.append(link('Back to patients', 'patients'));
   title(parent, p.FullName, el('span', 'Patient ' + id));
-  const dl = el('dl', null, 'panel');
+  const dl = el('dl', null, 'panel fields');
   for (const [key, value] of Object.entries({
     'IC number': p.ICNumber, 'Date of birth': date(p.DateOfBirth), Gender: p.Gender === 'F' ? 'Female' : 'Male',
     Phone: p.Phone, Address: p.Address, 'Blood type': p.BloodType, Allergies: p.Allergies, 'Registered by': p.CreatedBy
@@ -160,8 +159,9 @@ async function detail(parent, id) {
     notes.name = 'ClinicalNotes';
     notes.maxLength = 2000;
     notes.value = p.ClinicalNotes || '';
+    notes.rows = 6;
     label.append(notes);
-    form.append(label, el('button', 'Save notes'));
+    form.append(label, el('br'), el('button', 'Save notes'));
     submit(form, async data => {
       await api('patients/' + id + '/notes', 'PUT', data);
       notify('Clinical notes saved.');
@@ -248,7 +248,7 @@ async function render() {
   view.replaceChildren();
   if (!user) return login();
   const [route, id] = (location.hash.slice(1) || 'patients').split('/');
-  $('#identity').replaceChildren(user.Username, el('span', user.Role, 'role'));
+  $('#identity').textContent = user.Username + ' (' + user.Role + ')';
   $('#mode').textContent = demo ? 'Local demo · Fictional records' : 'ClinicDB · Access is logged';
   const nav = $('nav');
   nav.replaceChildren(link('Patients', 'patients'));

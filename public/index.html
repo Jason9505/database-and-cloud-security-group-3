@@ -5,29 +5,27 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>MediCare Clinic</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
+  <script type="module" src="design.js"></script>
   <script type="module" src="app.js"></script>
 </head>
 <body>
   <header hidden>
-    <div class="wrap bar">
-      <a class="brand" href="#patients">MediCare Clinic</a>
-      <nav aria-label="Main"></nav>
-      <div class="account">
-        <span id="identity"></span>
-        <button id="logout">Sign out</button>
-      </div>
+    <div class="bar">
+      <strong class="brand">MediCare Clinic</strong>
+      <span>Signed in as <span id="identity"></span> <button id="logout">Sign out</button></span>
     </div>
+    <nav aria-label="Main"></nav>
+    <hr>
   </header>
-  <main class="wrap">
+  <main>
     <p id="message" role="status" hidden></p>
     <div id="view" aria-live="polite">Loading clinic records…</div>
   </main>
-  <footer class="wrap" hidden><span>MediCare Clinic</span><span id="mode"></span></footer>
+  <footer hidden><hr><p id="mode"></p></footer>
   <dialog aria-labelledby="confirm-title">
     <h2 id="confirm-title">Delete patient?</h2>
     <p id="confirm-text"></p>
-    <form method="dialog" class="actions">
+    <form method="dialog">
       <button value="cancel" autofocus>Cancel</button>
       <button value="delete">Delete patient</button>
     </form>
@@ -35,56 +33,53 @@
   <template id="login">
     <div class="login">
       <h1>MediCare Clinic</h1>
-      <section>
-        <h2>Staff sign in</h2>
-        <form id="credentials">
-          <label>Username<input name="Username" autocomplete="username" required maxlength="50"></label>
-          <label>Password<input type="password" name="Password" autocomplete="current-password" required maxlength="128"></label>
-          <button>Sign in</button>
-        </form>
-        <div id="preview" hidden>
-          <strong>Try a demo account</strong>
-          <div class="actions">
-            <button data-account="admin">Admin</button>
-            <button data-account="dr.tan">Doctor</button>
-            <button data-account="recep.aisyah">Receptionist</button>
-          </div>
-          Sample records only. Changes reset on restart.
-        </div>
-        <p id="privacy">For authorised staff only. Access is logged.</p>
-      </section>
+      <h2>Staff sign in</h2>
+      <form id="credentials">
+        <p><label>Username<input name="Username" autocomplete="username" required maxlength="50"></label></p>
+        <p><label>Password<input type="password" name="Password" autocomplete="current-password" required maxlength="128"></label></p>
+        <p><button>Sign in</button></p>
+      </form>
+      <div id="preview" hidden>
+        <p>Try a demo account:
+          <button data-account="admin">Admin</button>
+          <button data-account="dr.tan">Doctor</button>
+          <button data-account="recep.aisyah">Receptionist</button>
+        </p>
+        <p class="note">Sample records only. Changes reset on restart.</p>
+      </div>
+      <p class="note">For authorised staff only. Access is logged.</p>
     </div>
   </template>
   <template id="register">
     <form class="panel fields">
-      <label>Full name<input name="FullName" minlength="2" maxlength="100" required></label>
-      <label>IC number<input name="ICNumber" placeholder="900101-14-1234" pattern="[0-9]{6}-[0-9]{2}-[0-9]{4}" required></label>
-      <label>Date of birth<input name="DateOfBirth" type="date" min="1900-01-01" required></label>
-      <label>Gender<select name="Gender" required><option value="">Select gender</option><option value="F">Female</option><option value="M">Male</option></select></label>
-      <label>Phone (optional)<input name="Phone" maxlength="20" type="tel" placeholder="012-3456789"></label>
-      <label>Blood type (optional)<select name="BloodType"><option value="">Unknown</option><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></label>
-      <label class="wide">Address (optional)<input name="Address" maxlength="300"></label>
-      <label class="wide">Allergies (optional)<input name="Allergies" maxlength="200"></label>
-      <div class="actions wide"><button>Register patient</button><a href="#patients">Cancel</a></div>
+      <p><label>Full name<input name="FullName" minlength="2" maxlength="100" required></label></p>
+      <p><label>IC number<input name="ICNumber" placeholder="900101-14-1234" pattern="[0-9]{6}-[0-9]{2}-[0-9]{4}" required></label></p>
+      <p><label>Date of birth<input name="DateOfBirth" type="date" min="1900-01-01" required></label></p>
+      <p><label>Gender<select name="Gender" required><option value="">Select gender</option><option value="F">Female</option><option value="M">Male</option></select></label></p>
+      <p><label>Phone (optional)<input name="Phone" maxlength="20" type="tel" placeholder="012-3456789"></label></p>
+      <p><label>Blood type (optional)<select name="BloodType"><option value="">Unknown</option><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></label></p>
+      <p class="wide"><label>Address (optional)<input name="Address" maxlength="300"></label></p>
+      <p class="wide"><label>Allergies (optional)<input name="Allergies" maxlength="200"></label></p>
+      <p class="wide"><button>Register patient</button> <a href="#patients">Cancel</a></p>
     </form>
   </template>
   <template id="new-user">
     <form class="panel fields">
-      <label>Full name<input name="FullName" minlength="2" maxlength="100" required></label>
-      <label>Username<input name="Username" autocomplete="off" minlength="3" maxlength="50" required></label>
-      <label>Role<select name="Role"><option>Receptionist</option><option>Doctor</option><option>Admin</option></select></label>
-      <label>Initial password<input name="Password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
-      <small class="wide">Use at least 12 characters with uppercase and lowercase letters, a number and a symbol.</small>
-      <div class="actions wide"><button>Create account</button><a href="#users">Cancel</a></div>
+      <p><label>Full name<input name="FullName" minlength="2" maxlength="100" required></label></p>
+      <p><label>Username<input name="Username" autocomplete="off" minlength="3" maxlength="50" required></label></p>
+      <p><label>Role<select name="Role"><option>Receptionist</option><option>Doctor</option><option>Admin</option></select></label></p>
+      <p><label>Initial password<input name="Password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label></p>
+      <p class="wide note">Use at least 12 characters with uppercase and lowercase letters, a number and a symbol.</p>
+      <p class="wide"><button>Create account</button> <a href="#users">Cancel</a></p>
     </form>
   </template>
   <template id="password">
     <form class="panel narrow">
-      <label>Current password<input type="password" name="CurrentPassword" autocomplete="current-password" required maxlength="128"></label>
-      <label>New password<input type="password" name="NewPassword" autocomplete="new-password" required minlength="12" maxlength="128"></label>
-      <small>Use at least 12 characters with uppercase and lowercase letters, a number and a symbol.</small>
-      <label>Confirm password<input type="password" name="Confirm" autocomplete="new-password" required maxlength="128"></label>
-      <div class="actions"><button>Change password</button><a href="#patients">Cancel</a></div>
+      <p><label>Current password<input type="password" name="CurrentPassword" autocomplete="current-password" required maxlength="128"></label></p>
+      <p><label>New password<input type="password" name="NewPassword" autocomplete="new-password" required minlength="12" maxlength="128"></label></p>
+      <p class="wide note">Use at least 12 characters with uppercase and lowercase letters, a number and a symbol.</p>
+      <p><label>Confirm password<input type="password" name="Confirm" autocomplete="new-password" required maxlength="128"></label></p>
+      <p><button>Change password</button> <a href="#patients">Cancel</a></p>
     </form>
   </template>
 </body>

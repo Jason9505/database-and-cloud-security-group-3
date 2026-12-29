@@ -1,6 +1,6 @@
 # MediCare Clinic
 
-Staff use this site to register patients, look up records and review access. The browser runs HTML, CSS and plain JavaScript. Express on Node.js calls stored procedures in SQL Server. Only the files in public/ are served to the browser.
+Staff use this site to register patients, look up records and review access. The browser runs HTML and plain JavaScript. Express on Node.js calls stored procedures in SQL Server. Only the files in public/ are served to the browser.
 
 ## Local preview
 
@@ -32,9 +32,9 @@ The server stores sessions in memory. A restart signs everyone out. The session 
 ## Files
 
 - server.js starts the local preview or SQL-backed server.
-- public/ contains the website: one HTML page, its stylesheet and script.
+- public/ contains the website: one HTML page, app.js for the pages and design.js for the layout.
 - src/ contains API routes, server-side validation, password handling and the two data stores.
 - database/ contains SQL Server setup, role grants and tests.
-- scripts/ contains backup and recovery utilities.
+- scripts/ contains the backup script.
 - test/ contains automated API tests.
 For the Node.js test in the report, run database/tests/web-workflow.sql in SSMS. The names and audit timestamps identify the December test. The earlier backup predates the two new records. For the SQL injection test, run database/tests/injection.sql with sqlcmd. The command is at the top of the file.
