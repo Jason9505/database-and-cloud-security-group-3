@@ -85,7 +85,6 @@ function table(parent, labels, rows, empty = 'No results found.') {
 const date = value => value ? new Date(value).toLocaleDateString('en-GB', {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
 }) : '—';
-const badge = text => el('span', text, 'badge');
 const template = id => $('#' + id).content.firstElementChild.cloneNode(true);
 
 function login() {
@@ -115,7 +114,7 @@ action($('#logout'), async () => {
 
 async function directory(parent) {
   const canCreate = ['Admin', 'Receptionist'].includes(user.Role);
-  title(parent, 'Patients', canCreate ? link('+ Register patient', 'register', 'button') : null);
+  title(parent, 'Patients', canCreate ? link('Register patient', 'register', 'button') : null);
   const tools = el('form', null, 'tools');
   const field = el('input');
   field.placeholder = 'Search by patient name';
@@ -123,7 +122,7 @@ async function directory(parent) {
   field.type = 'search';
   field.maxLength = 100;
   const count = el('span');
-  tools.append(field, el('button', 'Search', 'outline'), count);
+  tools.append(field, el('button', 'Search'), count);
   const results = el('div');
   parent.append(tools, results);
   async function search() {
@@ -131,11 +130,9 @@ async function directory(parent) {
     count.textContent = list.length + (list.length === 1 ? ' patient' : ' patients');
     results.replaceChildren();
     table(results, ['Patient', 'ID', 'Gender', 'Date of birth', 'IC number', 'Blood type', ''], list.map(p => {
-      const name = link(p.FullName, 'patient/' + p.PatientId, 'name');
-      const initials = p.FullName.split(/\s+/).slice(0, 2).map(s => s[0]).join('');
-      name.prepend(el('span', initials.toUpperCase(), 'avatar'));
+      const name = link(p.FullName, 'patient/' + p.PatientId);
       return [name, String(p.PatientId), p.Gender === 'F' ? 'Female' : 'Male', date(p.DateOfBirth),
-        p.ICMasked, p.BloodType && badge(p.BloodType), link('View →', 'patient/' + p.PatientId)];
+        p.ICMasked, p.BloodType, link('View', 'patient/' + p.PatientId)];
     }), 'No matching patients. Try another name.');
   }
   submit(tools, search);
@@ -144,8 +141,8 @@ async function directory(parent) {
 }
 async function detail(parent, id) {
   const p = await api('patients/' + id);
-  parent.append(link('← All patients', 'patients'));
-  title(parent, p.FullName, badge('Patient ' + id));
+  parent.append(link('Back to patients', 'patients'));
+  title(parent, p.FullName, el('span', 'Patient ' + id));
   const dl = el('dl', null, 'panel');
   for (const [key, value] of Object.entries({
     'IC number': p.ICNumber, 'Date of birth': date(p.DateOfBirth), Gender: p.Gender === 'F' ? 'Female' : 'Male',
@@ -175,7 +172,7 @@ async function detail(parent, id) {
   }
   if (user.Role === 'Admin') {
     const dialog = $('dialog');
-    parent.append(action(el('button', 'Delete patient', 'danger'), async () => {
+    parent.append(action(el('button', 'Delete patient'), async () => {
       $('#confirm-text').textContent = 'This permanently removes ' + p.FullName + ' (ID ' + id + ') from the patient list.';
       dialog.returnValue = '';
       dialog.showModal();
@@ -188,11 +185,11 @@ async function detail(parent, id) {
   }
 }
 async function accounts(parent) {
-  title(parent, 'Staff accounts', link('+ Add staff', 'new-user', 'button'));
+  title(parent, 'Staff accounts', link('Add staff', 'new-user', 'button'));
   const list = await api('users');
   table(parent, ['Name', 'Username', 'Role', 'Status', 'Last login', ''], list.map(u => [
-    u.FullName, u.Username, u.Role, u.IsActive ? badge('Active') : 'Disabled', date(u.LastLoginUtc),
-    u.UserId === user.UserId ? 'You' : action(el('button', u.IsActive ? 'Disable' : 'Enable', 'outline'), async () => {
+    u.FullName, u.Username, u.Role, u.IsActive ? 'Active' : 'Disabled', date(u.LastLoginUtc),
+    u.UserId === user.UserId ? 'You' : action(el('button', u.IsActive ? 'Disable' : 'Enable'), async () => {
       await api('users/' + u.UserId, 'PATCH', { IsActive: !u.IsActive });
       go('users', 'Staff account updated.');
     })
@@ -251,7 +248,7 @@ async function render() {
   view.replaceChildren();
   if (!user) return login();
   const [route, id] = (location.hash.slice(1) || 'patients').split('/');
-  $('#identity').replaceChildren(user.Username, badge(user.Role));
+  $('#identity').replaceChildren(user.Username, el('span', user.Role, 'role'));
   $('#mode').textContent = demo ? 'Local demo · Fictional records' : 'ClinicDB · Access is logged';
   const nav = $('nav');
   nav.replaceChildren(link('Patients', 'patients'));

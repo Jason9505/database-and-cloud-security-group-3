@@ -32,7 +32,7 @@ The server stores sessions in memory. A restart signs everyone out. The session 
 ## Files
 
 - server.js starts the local preview or SQL-backed server.
-- public/ contains the website and its two illustrations.
+- public/ contains the website: one HTML page, its stylesheet and script.
 - src/ contains API routes, server-side validation, password handling and the two data stores.
 - database/ contains SQL Server setup, role grants and tests.
 - scripts/ contains backup and recovery utilities.

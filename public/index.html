@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>MediCare Clinic</title>
-  <link rel="icon" href="mark.svg">
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
   <header hidden>
     <div class="wrap bar">
-      <a class="brand" href="#patients"><img src="mark.svg" alt="">MediCare</a>
+      <a class="brand" href="#patients">MediCare Clinic</a>
       <nav aria-label="Main"></nav>
       <div class="account">
         <span id="identity"></span>
-        <button class="outline" id="logout">Sign out</button>
+        <button id="logout">Sign out</button>
       </div>
     </div>
   </header>
@@ -28,20 +28,15 @@
     <h2 id="confirm-title">Delete patient?</h2>
     <p id="confirm-text"></p>
     <form method="dialog" class="actions">
-      <button value="cancel" class="outline" autofocus>Cancel</button>
-      <button value="delete" class="danger">Delete patient</button>
+      <button value="cancel" autofocus>Cancel</button>
+      <button value="delete">Delete patient</button>
     </form>
   </dialog>
   <template id="login">
     <div class="login">
-      <section class="illustration">
-        <div class="brand"><img src="mark.svg" alt="">MediCare</div>
-        <div class="intro"><p>STAFF PORTAL</p><h1>Clinic patient<br>records</h1></div>
-        <img src="clinic.svg" class="clinic" alt="">
-      </section>
-      <section class="signin">
+      <h1>MediCare Clinic</h1>
+      <section>
         <h2>Staff sign in</h2>
-        <p>Use your clinic account to continue.</p>
         <form id="credentials">
           <label>Username<input name="Username" autocomplete="username" required maxlength="50"></label>
           <label>Password<input type="password" name="Password" autocomplete="current-password" required maxlength="128"></label>
@@ -50,9 +45,9 @@
         <div id="preview" hidden>
           <strong>Try a demo account</strong>
           <div class="actions">
-            <button class="outline" data-account="admin">Admin</button>
-            <button class="outline" data-account="dr.tan">Doctor</button>
-            <button class="outline" data-account="recep.aisyah">Receptionist</button>
+            <button data-account="admin">Admin</button>
+            <button data-account="dr.tan">Doctor</button>
+            <button data-account="recep.aisyah">Receptionist</button>
           </div>
           Sample records only. Changes reset on restart.
         </div>
