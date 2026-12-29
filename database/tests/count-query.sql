@@ -1,1 +1,0 @@
-SELECT CONVERT(varchar(19),SYSUTCDATETIME(),120) AS UTC, DB_NAME() AS DB, COUNT(*) AS Total, COUNT(CASE WHEN FullName=N'Clinic QA Cedar Baseline' THEN 1 END) AS Baseline, COUNT(CASE WHEN FullName=N'Clinic QA Cedar Alpha' THEN 1 END) AS Alpha, COUNT(CASE WHEN FullName=N'Clinic QA Cedar Bravo' THEN 1 END) AS Bravo FROM dbo.Patients;

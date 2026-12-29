@@ -1,3 +1,0 @@
-SELECT CAST(AuditId AS int) AS AuditId,CONVERT(varchar(8),EventTimeUtc,108) AS UTC,CAST(Action AS varchar(22)) AS Action,CAST(DbLogin AS varchar(20)) AS DbLogin FROM dbo.AuditLog WHERE AuditId BETWEEN 10005 AND 10017 ORDER BY AuditId;
-SELECT CAST(name AS varchar(30)) AS Specification,is_state_enabled AS Enabled FROM sys.server_audit_specifications WHERE name='ClinicServerAuditSpec' UNION ALL SELECT CAST(name AS varchar(30)),is_state_enabled FROM sys.database_audit_specifications WHERE name='ClinicDbAuditSpec';
-SELECT CAST(name AS varchar(30)) AS [Trigger],is_disabled AS Disabled FROM sys.triggers WHERE parent_id=OBJECT_ID('dbo.AuditLog');

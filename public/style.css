@@ -1,0 +1,103 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root { --ink:#173839; --muted:#567071; --accent:#076c61; --rule:#d7e4e1 }
+body { margin:0; background:#f4f8f7; color:var(--ink); font:15px/1.5 "Segoe UI",Arial,sans-serif }
+h1,h2,p { margin:0 }
+h1,h2 { line-height:1.17; letter-spacing:-.035em }
+h1 { font-size:34px }
+h2 { font-size:30px }
+p,small,footer,.tools span,dt { color:var(--muted) }
+a { font-weight:600; text-decoration:none; color:var(--accent) }
+a:hover { text-decoration:underline }
+.wrap { width:min(1140px,92%); margin:auto }
+main { padding:38px 0 }
+header { background:white; border-bottom:1px solid var(--rule) }
+.bar,.account,#identity,.brand,nav,.actions,.tools,.title,.name,footer { display:flex; align-items:center; gap:16px }
+.bar { gap:42px; min-height:76px }
+.brand { font-size:23px; letter-spacing:-.04em; font-weight:700; gap:10px; color:var(--ink) }
+.brand img { width:36px }
+nav { gap:26px }
+nav a { padding:26px 0 23px; border-bottom:3px solid transparent; color:var(--muted) }
+nav a[aria-current] { color:var(--accent); border-color:var(--accent) }
+.account { margin-left:auto; font-size:14px }
+#identity { gap:8px }
+.badge { display:inline-block; background:#e2f4ee; color:#166657; border-radius:6px; font-size:13px; font-weight:600; padding:3px 10px }
+.title,footer { justify-content:space-between }
+.title { margin:14px 0 26px }
+footer { border-top:1px solid var(--rule); padding:20px 0; font-size:13px }
+button,.button { display:inline-flex; justify-content:center; align-items:center; background:var(--accent); border:1px solid var(--accent); color:white; padding:10px 18px; font:600 15px/1.45 "Segoe UI",Arial,sans-serif; border-radius:8px; cursor:pointer }
+button:hover,.button:hover { background:#08564e; text-decoration:none }
+button:disabled { opacity:.55; cursor:wait }
+.outline { background:white; color:var(--accent); border-color:#c6d9d5 }
+.outline:hover { background:#edf7f3 }
+.danger,.danger:hover { background:#a53535; border-color:#a53535 }
+.account button,td button,#preview button { padding:7px 12px; font-size:14px }
+input,textarea,select { display:block; width:100%; color:var(--ink); font:400 16px/1.45 "Segoe UI",Arial,sans-serif; background:white; border:1px solid #bdceca; border-radius:7px; padding:10px 12px; min-height:46px }
+textarea { resize:vertical; min-height:124px }
+label { display:grid; gap:7px; font-size:14px; font-weight:600 }
+:focus-visible { outline:3px solid #56b8ad; outline-offset:2px }
+.login { display:grid; grid-template-columns:1fr 1fr; max-width:980px; margin:max(0px,calc((100vh - 702px)/2)) auto 0; min-height:585px; border-radius:20px; overflow:hidden; background:white; box-shadow:0 18px 55px #102e3212 }
+.illustration { background:#0e5756; color:white; display:flex; flex-direction:column }
+.illustration .brand { color:white; margin:42px 10% 0 }
+.intro { margin:66px 10% 18px }
+.intro p { color:#b3e2d4; font-size:13px; font-weight:600; letter-spacing:.18em; margin-bottom:14px }
+.intro h1 { font-size:clamp(38px,4vw,52px); line-height:1.04 }
+.clinic { display:block; width:100%; margin-top:auto }
+.signin { padding:40px 12%; align-self:center }
+.signin p { margin:10px 0 28px }
+#credentials,.narrow,form.panel { display:grid; gap:20px }
+#credentials button { margin-top:6px; padding:12px }
+#preview { margin-top:25px; border-top:1px solid var(--rule); padding-top:18px; font-size:13px; color:var(--muted) }
+#preview .actions { gap:6px; margin:10px 0; flex-wrap:wrap }
+#privacy { font-size:13px; margin:25px 0 0 }
+.tools { margin-bottom:22px; gap:10px }
+.tools input { max-width:375px }
+.tools span { margin-left:auto; font-size:14px; white-space:nowrap }
+.panel,.grid,dialog { border:1px solid var(--rule); border-radius:13px; background:white }
+.grid { overflow:auto }
+table { border-collapse:collapse; width:100%; text-align:left; white-space:nowrap }
+th { color:#486465; background:#eaf2f0; font-weight:600; font-size:14px }
+td,th { padding:15px 20px }
+td { border-top:1px solid #e4ecea }
+tr:hover td { background:#f7fbfa }
+.name { color:var(--ink); gap:12px }
+.avatar { border-radius:50%; background:#e0efeb; color:#226a61; font-size:12px; display:grid; place-items:center; width:36px; height:36px }
+tr:nth-child(3n+2) .avatar { background:#e9e9f9; color:#57528a }
+tr:nth-child(3n+3) .avatar { background:#fff1dd; color:#845420 }
+.empty { padding:34px; text-align:center }
+.panel { padding:28px; margin:0 0 22px }
+.fields,dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px }
+.wide { grid-column:1/-1 }
+.narrow { max-width:540px }
+form.panel button { justify-self:start }
+dt { font-size:14px }
+dd { margin:2px 0; font-weight:600; overflow-wrap:anywhere }
+dialog { width:min(440px,92%); color:var(--ink); padding:28px }
+dialog::backdrop { background:#16353475 }
+dialog p { margin:16px 0 24px }
+#message { margin:0 auto 16px; padding:12px 16px; border-radius:8px; background:#d9f2e2; color:#145541 }
+#message.error { background:#ffeded; color:#8e3030 }
+@media(max-width:960px) {
+ .bar { flex-wrap:wrap; gap:10px; padding-top:14px }
+ nav { width:100%; order:3; gap:18px; overflow:auto }
+ nav a { padding:8px 0 12px; white-space:nowrap }
+ .signin { padding:34px 8% }
+}
+@media(max-width:720px) {
+ main { padding:22px 0 }
+ .login { grid-template-columns:1fr; min-height:0; margin:0 auto }
+ .illustration .brand { margin:22px 8% }
+ .intro,.clinic { display:none }
+ .fields,dl { grid-template-columns:1fr }
+ .title,.tools,.bar,.account,.actions { flex-wrap:wrap }
+ #identity { font-size:12px }
+ .bar { gap:14px }
+ .account { margin-left:0; gap:10px }
+ .tools input { flex:1; min-width:140px }
+ .tools span { width:100% }
+ .panel { padding:18px }
+ h1 { font-size:28px }
+ td,th { padding:12px }
+ .grid { border-radius:8px }
+ .title { margin:8px 0 18px }
+}
