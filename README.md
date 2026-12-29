@@ -64,7 +64,7 @@ src/ClinicApp/       ASP.NET Core web app
   Security/          password hashing, roles
   Services/          audit logging
   Pages/             Account, Patients, Admin
-docs/screenshots/    UI preview screenshots
+database/tests/      SQL checks for permissions, encryption, audit and recovery
 ```
 
 ---
