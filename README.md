@@ -37,4 +37,4 @@ The server stores sessions in memory. A restart signs everyone out. The session 
 - database/ contains SQL Server setup, role grants and tests.
 - scripts/ contains backup and recovery utilities.
 - test/ contains automated API tests.
-For the Node.js test in the report, run database/tests/web-workflow.sql in SSMS. The names and audit timestamps identify the December test. The earlier backup predates the two new records.
+For the Node.js test in the report, run database/tests/web-workflow.sql in SSMS. The names and audit timestamps identify the December test. The earlier backup predates the two new records. For the SQL injection test, run database/tests/injection.sql with sqlcmd. The command is at the top of the file.
